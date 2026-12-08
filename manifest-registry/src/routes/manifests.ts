@@ -83,7 +83,7 @@ router.post('/', (req: Request, res: Response) => {
     return res.status(400).json({
       error: 'Validation Error',
       message: 'Invalid manifest data',
-      details: result.error.errors.map(e => ({
+      details: result.error.issues.map(e => ({
         path: e.path.join('.'),
         message: e.message
       }))
@@ -135,7 +135,7 @@ router.put('/:id', (req: Request, res: Response) => {
     return res.status(400).json({
       error: 'Validation Error',
       message: 'Invalid manifest data',
-      details: result.error.errors
+      details: result.error.issues
     });
   }
 
@@ -164,7 +164,7 @@ router.patch('/:id', (req: Request, res: Response) => {
     return res.status(400).json({
       error: 'Validation Error',
       message: 'Invalid manifest patch data',
-      details: result.error.errors.map(e => ({
+      details: result.error.issues.map(e => ({
         path: e.path.join('.'),
         message: e.message
       }))
