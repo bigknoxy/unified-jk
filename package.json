@@ -13,7 +13,7 @@
     "install:registry": "cd manifest-registry && npm install"
   },
   "devDependencies": {
-    "tsx": "^4.6.2"
+    "tsx": "^4.23.15"
   },
   "workspaces": [
     "shell",
